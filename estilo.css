@@ -1,0 +1,52 @@
+:root{--noche:#1b1540;--madera:#26102c;--madera2:#341a3a;--filo:#120818;--crema:#fff3dc;--bruma:#cdb9d8;--lampara:#ffd23f;--agua:#4fe0cb;--rosa:#ff5c9a}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--madera);color:var(--crema);font:1.08rem/1.6 "Trebuchet MS","Segoe UI",system-ui,sans-serif;overflow-wrap:break-word}
+img,video{display:block;max-width:100%;height:auto}
+a{color:var(--agua);text-underline-offset:.22em;text-decoration-thickness:2px}
+a:hover{color:var(--lampara)}
+:focus-visible{outline:4px solid var(--lampara);outline-offset:4px}
+p{margin:0 0 1rem;max-width:34rem;text-wrap:pretty}
+.oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.saltar{position:absolute;left:1rem;top:-5rem;background:var(--lampara);color:var(--filo);padding:.6rem 1rem;z-index:9}
+.saltar:focus{top:1rem}
+/* letras hechas de cuadritos, como las del juego */
+.pix{display:flex;flex-wrap:wrap;gap:.36em .62em;margin:0 0 1.1rem;font-size:clamp(1.45rem,4.2vw,2.3rem);line-height:1;color:var(--lampara)}
+.pix svg{height:1em;width:auto;max-width:100%;fill:currentColor;overflow:visible;filter:drop-shadow(0 .13em 0 var(--filo))}
+/* portada: la misma escena que abre el juego */
+.portada{--alto:clamp(30rem,88svh,46rem);--w:max(100vw,var(--alto));position:relative;height:var(--alto);overflow:hidden;background:var(--noche)}
+.escena{position:absolute;left:50%;bottom:calc(var(--w)*-.408);width:var(--w);aspect-ratio:1054/1492;transform:translateX(-50%);background:url(img/taller.webp) center/100% 100%}
+.chispa{position:absolute;left:50.5%;bottom:33.4%;width:clamp(8.5rem,17%,14rem);aspect-ratio:117/111;transform:translateX(-50%);background:url(img/chispa.webp) 0 0/12300% 100%;image-rendering:pixelated;animation:chispa 17.57s steps(123,jump-none) infinite}
+@keyframes chispa{to{background-position:100% 0}}
+.portada h1{position:absolute;inset:clamp(2.6rem,6svh,4rem) 0 auto;margin:0}
+.portada h1 img{margin:auto;width:min(78vw,26rem,calc(var(--alto)*.56))}
+.idioma{position:absolute;right:clamp(.8rem,3vw,2rem);top:.9rem;z-index:2;background:var(--noche);border:3px solid var(--filo);color:var(--crema);padding:.45rem .9rem;text-decoration:none;font-weight:700}
+.banco{background:var(--madera2);border-block:8px solid var(--filo);padding:clamp(1.8rem,5vw,3rem) clamp(1.1rem,5vw,3rem)}
+.banco>div{max-width:68rem;margin:auto;display:flex;flex-wrap:wrap;gap:1.2rem 3rem;align-items:center;justify-content:space-between}
+.banco p{font-size:clamp(1.25rem,2.6vw,1.65rem);line-height:1.38;margin:0;max-width:31rem}
+.pronto{background:var(--lampara);color:var(--filo);font-weight:800;padding:.8rem 1.25rem;box-shadow:0 6px 0 #a86f00;font-size:1.08rem}
+/* el edificio: cada sección es un piso, con el montacargas al lado */
+.edificio{display:grid;grid-template-columns:minmax(0,1fr) 7rem;max-width:82rem;margin:auto;border-inline:10px solid #5a2430;background:var(--filo)}
+.hueco{border-left:10px solid #5a2430;background:linear-gradient(var(--bruma),var(--bruma)) 50% 0/2px 100% no-repeat,repeating-linear-gradient(var(--filo) 0 5.6rem,#33254a 5.6rem 5.9rem)}
+.cabina{position:sticky;top:calc(50vh - 2.5rem);width:4.6rem;height:5rem;margin:3rem auto;background:#55506b;border:5px solid var(--bruma);display:grid;place-items:center}
+.cabina img{width:3.2rem}
+.piso{background:var(--pared);border-bottom:12px solid #6b3a1e;box-shadow:inset 0 -5px 0 #3d1d10;padding:clamp(2.2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.morado{--pared:#4a2a78}.azul{--pared:#1f4f86}.verde{--pared:#1d6650}.rojo{--pared:#8a2f34}
+.dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,17rem);gap:clamp(1.6rem,5vw,4.5rem);align-items:center}
+.dos.izq{grid-template-columns:minmax(0,17rem) minmax(0,1fr)}.dos.izq .pantalla{order:-1}
+.pantalla{border:6px solid var(--filo);box-shadow:0 0 0 4px var(--lampara);width:100%;height:auto;background:var(--filo)}
+video.pantalla{aspect-ratio:16/9}
+.tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(1rem,3vw,2.2rem);margin-top:2rem}
+.luna{background:radial-gradient(circle at 12% 20%,#fff 0 2px,transparent 3px),radial-gradient(circle at 78% 14%,#fff 0 2px,transparent 3px),radial-gradient(circle at 55% 34%,#cdb9d8 0 1.5px,transparent 2.5px),radial-gradient(circle at 30% 72%,#cdb9d8 0 1.5px,transparent 2.5px),#120e2e}
+footer{background:var(--filo);padding:2.4rem clamp(1.1rem,5vw,3rem) 3rem}
+footer>div{max-width:80rem;margin:auto;display:flex;flex-wrap:wrap;gap:1.2rem 3rem;justify-content:space-between}
+footer p{margin:0}footer nav{display:flex;flex-wrap:wrap;gap:.6rem 1.6rem}
+mark{background:var(--rosa);color:#22081a;padding:0 .3em}
+@media(max-width:47.9rem){
+ .portada h1{top:5.2rem}
+ .edificio{grid-template-columns:minmax(0,1fr);border-inline-width:6px}.hueco{display:none}
+ .dos,.dos.izq{grid-template-columns:minmax(0,1fr)}.dos.izq .pantalla{order:0}
+ .dos .pantalla:not(video){max-width:17rem;margin-inline:auto}
+ .tres{gap:.7rem}.tres .pantalla{border-width:3px;box-shadow:0 0 0 3px var(--lampara)}
+}
+@media(prefers-reduced-motion:reduce){.chispa{animation:none}}
